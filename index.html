@@ -647,7 +647,7 @@ $('tb-i').addEventListener('click',function(){tab(false)});
 var AI=null,asked=false;
 (async function(){
  try{AI=await window.claude.use('sample')}catch(e){AI=null}
- if(!AI)$('aiBtn').classList.add('hide');
+ /* بدون محرك لغوي: نعرض قراءة قائمة على مخرجات المحرك نفسه */
 })();
 function local(){
  var u=S.u,s=S.stock;if(!u)return'';
@@ -658,7 +658,8 @@ function local(){
  '<li>خسارة متوقعة '+SAR(u.m.el)+' ورأس مال تحت الخطر '+SAR(u.capital)+' ⟵ رسوم '+pc(u.totalRate,2)+' شهريًا.</li></ul>';
 }
 $('aiBtn').addEventListener('click',async function(){
- var u=S.u;if(!u||!AI)return;
+ var u=S.u;if(!u)return;
+ if(!AI){$('aiOut').innerHTML=local();return}
  if(asked)return;asked=true;
  var o=$('aiOut');o.innerHTML='<span class="spin"></span> يقرأ الملف…';
  var s=S.stock;
